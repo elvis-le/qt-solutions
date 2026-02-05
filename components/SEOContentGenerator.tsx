@@ -32,7 +32,6 @@ const SEOContentGenerator: React.FC<SEOContentGeneratorProps> = ({
     } catch (err: any) {
       console.error(err);
       setError("Có lỗi xảy ra trong quá trình tạo nội dung. Vui lòng thử lại.");
-      // If error occurs, we should technically provide a way to go back or retry
     }
   };
 
@@ -43,7 +42,7 @@ const SEOContentGenerator: React.FC<SEOContentGeneratorProps> = ({
           ✓ ĐÃ HỌC THÔNG TIN DOANH NGHIỆP
         </div>
         <h2 className="text-2xl font-bold text-gray-800">Bước 2: Nhập Từ khóa / Tiêu đề</h2>
-        <p className="text-gray-500 mt-2">AI sẽ dựa trên chuyên môn của bạn để viết bài Content chuẩn SEO dài 3000 từ.</p>
+        <p className="text-gray-500 mt-2">AI sẽ dựa trên chuyên môn của bạn để viết bài Content chuẩn SEO dài 2000-2500 từ.</p>
       </div>
 
       <div className="space-y-4">
@@ -77,7 +76,7 @@ const SEOContentGenerator: React.FC<SEOContentGeneratorProps> = ({
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
-          <span>BẮT ĐẦU VIẾT BÀI 3000 TỪ (AI AUTO)</span>
+          <span>BẮT ĐẦU VIẾT BÀI 2500 TỪ (AI AUTO)</span>
         </button>
       </div>
     </div>

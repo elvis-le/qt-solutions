@@ -52,10 +52,10 @@ const App: React.FC = () => {
             <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
             <div className="text-center">
               <h2 className="text-2xl font-bold text-gray-800">AI đang nghiên cứu và viết bài...</h2>
-              <p className="text-gray-500 mt-2 italic">Quá trình này có thể mất 1-2 phút vì AI đang tạo ra nội dung chuyên sâu hơn 3000 từ.</p>
+              <p className="text-gray-500 mt-2 italic">Quá trình này có thể mất khoảng 1 phút vì AI đang tạo ra nội dung chuyên sâu 2000-2500 từ.</p>
               <div className="mt-8 space-y-2 max-w-md mx-auto">
                 <p className="text-sm text-blue-600 animate-pulse">✓ Đang phân tích hồ sơ doanh nghiệp...</p>
-                <p className="text-sm text-blue-600 animate-pulse delay-700">✓ Đang thiết lập cấu trúc HTML chuẩn SEO...</p>
+                <p className="text-sm text-blue-600 animate-pulse delay-700">✓ Đang thiết lập cấu trúc HTML chuẩn chuyên gia...</p>
                 <p className="text-sm text-blue-600 animate-pulse delay-1000">✓ Đang tối ưu hóa 14 tiêu chí Google Search...</p>
               </div>
             </div>

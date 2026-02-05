@@ -8,9 +8,9 @@ export const generateSEOContent = async (
 ): Promise<SEOResult> => {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
 
-  const systemInstruction = `Bạn là một chuyên gia Marketing và Chuyên gia SEO Google số 1.
-Nhiệm vụ: Viết bài Content chuẩn SEO chuyên sâu, giải quyết nỗi lo khách hàng.
-Văn phong: Dễ hiểu, gần gũi như một người kể chuyện chuyên nghiệp.
+  const systemInstruction = `Bạn là một chuyên gia Marketing và Chuyên gia SEO Google số 1 tại Việt Nam.
+Nhiệm vụ: Viết bài Content chuẩn SEO chuyên sâu, giải quyết triệt để nỗi lo khách hàng.
+Văn phong: Chuyên nghiệp, dễ hiểu, font Verdana, size 16px, line-height 1.5.
 
 Thông tin doanh nghiệp:
 - Ngành nghề: ${business.industry}
@@ -20,44 +20,36 @@ Thông tin doanh nghiệp:
 - Facebook: ${business.facebook}
 - Zalo: ${business.zalo}
 
-YÊU CẦU ĐỊNH DẠNG HTML CỰC KỲ KHẮT KHE (Mẫu của bạn):
-1. Tiêu đề chính H2 phải ở giữa: <h2 style="text-align: center;"><span style="color:#e74c3c;"><span style="font-size:18px;"><span style="line-height:1.5;"><span style="font-family:Verdana,Geneva,sans-serif;"><strong>[TIÊU ĐỀ]</strong></span></span></span></span></h2>
-2. Nội dung văn bản P phải bọc trong: <p><span style="font-family:Verdana,Geneva,sans-serif;"><span style="line-height:1.5;"><span style="font-size:16px;">[NỘI DUNG]</span></span></span></p>
-3. Sử dụng các thẻ <strong> cho các từ khóa quan trọng.
-4. Blockquote phải có style: <blockquote style="background-color: #f0f8ff; border-left: 5px solid #1e90ff; margin: 20px 0; padding: 15px 20px; font-style: italic;">
-5. Các div đặc biệt (lý do, lưu ý) dùng màu nền #f0f8ff và border #1e90ff.
-6. Bảng so sánh Table phải có border="2" và style collapse.
-7. KHÔNG dùng bất cứ ICON nào trong nội dung.
-8. Font-family bắt buộc: Verdana, Geneva, sans-serif.
-9. Sau bài viết HTML, gửi riêng Metadata SEO.`;
+YÊU CẦU TRÌNH BÀY HTML (BẮT BUỘC):
+1. Tiêu đề chính H2 căn giữa: <h2 style="text-align: center;"><span style="color:#e74c3c;"><span style="font-size:18px;"><span style="line-height:1.5;"><span style="font-family:Verdana,Geneva,sans-serif;"><strong>[TIÊU ĐỀ]</strong></span></span></span></span></h2>
+2. Toàn bộ văn bản P bọc trong: <p><span style="font-family:Verdana,Geneva,sans-serif;"><span style="line-height:1.5;"><span style="font-size:16px;">[NỘI DUNG]</span></span></span></p>
+3. Blockquote: <blockquote style="background-color: #f0f8ff; border-left: 5px solid #1e90ff; margin: 20px 0; padding: 15px 20px; font-style: italic;">...</blockquote>
+4. Các khung nổi bật: <div style="background-color: #f0f8ff; padding: 25px; border-left: 4px solid #1e90ff; margin: 30px 0; border-radius: 8px;">...</div>
+5. Bảng so sánh Table: border="2" style="width:100%; border-collapse: collapse; margin: 25px 0;"
+6. KHÔNG dùng bất kỳ ICON nào.
 
-  const prompt = `Bạn hãy đóng vai một chuyên gia SEO giúp tôi viết bài Content chuẩn SEO Google cho chủ đề: [${topic}].
-
-Yêu cầu nội dung bài viết đạt 14 tiêu chí sau:
-1. Bôi đen (thẻ strong) Từ khóa tập trung.
-2. Từ khóa chính nằm ngay đầu Tiêu đề SEO.
-3. Tiêu đề SEO bài viết nên ngắn gọn (khoảng 70 ký tự).
-4. Sử dụng từ khóa chính trong URL (Slug). Bôi đen URL ở dòng đầu nội dung.
-5. URL ngắn gọn khoảng 21 ký tự.
-6. Sử dụng từ khóa chính ở đoạn mở đầu nội dung.
-7. Phân bổ từ khóa chính xuyên suốt bài viết.
-8. NỘI DUNG PHẢI DÀI TRÊN 3000 TỪ (Rất quan trọng, hãy viết cực kỳ chi tiết).
-9. Thêm liên kết nội bộ (giả định thẻ <a>) vào nội dung.
-10. Sử dụng từ khóa chính trong các tiêu đề H2, H3, H4 (không ghi chữ H2, H3 ở đầu).
-11. Chèn thẻ <p style="text-align:center"><img alt="..." height="..." src="..." width="..." /></p> kèm chú thích ảnh chuyên nghiệp ở các đoạn ngắt.
-12. Các đoạn văn ngắn, súc tích để tối ưu UX.
-13. Từ khóa chính lặp lại trong nội dung tối thiểu 6 lần.
-14. Cuối bài có phần "Đoạn trích nổi bật" (Featured Snippet) súc tích.
-
-Cấu trúc trình bày:
-- Bắt đầu thẳng vào thẻ H2 tiêu đề (không chào hỏi).
-- Trình bày giống hệt mẫu mã HTML tôi đã cung cấp (Dùng font Verdana, size 16px, line-height 1.5).
-- Bài viết phải giải quyết được nỗi lo của khách hàng.
-
-Cuối cùng hãy gửi riêng Metadata SEO:
+QUY TRÌNH KẾT THÚC BÀI VIẾT:
+Sau khi viết xong nội dung bài viết, bạn PHẢI cung cấp phần Metadata chính xác theo định dạng sau ở cuối cùng:
+---METADATA_START---
 SEO Title: [Nội dung]
 SEO Description: [Nội dung]
-SEO Keywords: [Nội dung]`;
+SEO Keywords: [Nội dung]
+---METADATA_END---`;
+
+  const prompt = `Viết bài Content chuẩn SEO Google cho chủ đề: [${topic}].
+
+Yêu cầu cụ thể:
+1. ĐỘ DÀI: Từ 2000 đến 2500 từ. Hãy viết cực kỳ chi tiết, phân tích sâu các khía cạnh để giải quyết nỗi lo của khách hàng.
+2. CẤU TRÚC: Phải có mở đầu hấp dẫn, các mục H2, H3 (font Verdana, size 16-18px), bảng so sánh, và kết luận rõ ràng.
+3. TIÊU CHÍ SEO: 
+   - Bôi đen (thẻ strong) từ khóa chính.
+   - Từ khóa xuất hiện ở đoạn đầu và phân bổ đều.
+   - Sử dụng thẻ <a> giả định cho liên kết nội bộ.
+   - Chèn thẻ <img alt="..." height="..." src="..." width="..." /> ở các vị trí hợp lý với chú thích ảnh căn giữa.
+   - KHÔNG cần đưa URL/Slug vào bài viết.
+4. HOÀN THIỆN: Đảm bảo bài viết được viết trọn vẹn từ đầu đến cuối, không được ngắt quãng giữa chừng.
+
+Hãy bắt đầu bài viết ngay bằng thẻ <h2> tiêu đề căn giữa.`;
 
   const response = await ai.models.generateContent({
     model: 'gemini-3-pro-preview',
@@ -65,14 +57,16 @@ SEO Keywords: [Nội dung]`;
     config: {
       systemInstruction,
       thinkingConfig: { thinkingBudget: 16000 },
-      maxOutputTokens: 8192
+      maxOutputTokens: 8192,
+      temperature: 0.7
     },
   });
 
-  const rawText = response.text;
+  const rawText = response.text || '';
 
-  // Split and parse metadata
-  const metadataMatch = rawText.match(/SEO Title:([\s\S]*?)SEO Description:([\s\S]*?)SEO Keywords:([\s\S]*?)$/i);
+  // Improved Robust Metadata Parsing
+  const metaStartTag = "---METADATA_START---";
+  const metaEndTag = "---METADATA_END---";
   
   let htmlPart = rawText;
   let metadata = {
@@ -81,20 +75,38 @@ SEO Keywords: [Nội dung]`;
     keywords: 'N/A'
   };
 
-  if (metadataMatch) {
-    htmlPart = rawText.split(/SEO Title/i)[0].trim();
-    // Clean up any remaining markdown backticks if AI included them
-    htmlPart = htmlPart.replace(/^```html\n?/, '').replace(/\n?```$/, '');
-    
+  if (rawText.includes(metaStartTag)) {
+    const parts = rawText.split(metaStartTag);
+    htmlPart = parts[0].trim();
+    const metaContent = parts[1].split(metaEndTag)[0].trim();
+
+    const titleMatch = metaContent.match(/SEO Title:\s*(.*)/i);
+    const descMatch = metaContent.match(/SEO Description:\s*(.*)/i);
+    const keyMatch = metaContent.match(/SEO Keywords:\s*(.*)/i);
+
     metadata = {
-      title: metadataMatch[1].trim(),
-      description: metadataMatch[2].trim(),
-      keywords: metadataMatch[3].trim()
+      title: titleMatch ? titleMatch[1].trim() : 'N/A',
+      description: descMatch ? descMatch[1].trim() : 'N/A',
+      keywords: keyMatch ? keyMatch[1].trim() : 'N/A'
     };
   } else {
-    // Fallback cleanup
-    htmlPart = htmlPart.replace(/^```html\n?/, '').replace(/\n?```$/, '');
+    // Fallback search if tags missing but labels exist
+    const titleMatch = rawText.match(/SEO Title:\s*(.*)/i);
+    const descMatch = rawText.match(/SEO Description:\s*(.*)/i);
+    const keyMatch = rawText.match(/SEO Keywords:\s*(.*)/i);
+
+    if (titleMatch || descMatch || keyMatch) {
+      htmlPart = rawText.split(/SEO Title:/i)[0].trim();
+      metadata = {
+        title: titleMatch ? titleMatch[1].trim() : 'N/A',
+        description: descMatch ? descMatch[1].trim() : 'N/A',
+        keywords: keyMatch ? keyMatch[1].trim() : 'N/A'
+      };
+    }
   }
+
+  // Final cleanup of HTML
+  htmlPart = htmlPart.replace(/^```html\n?/, '').replace(/\n?```$/, '').trim();
 
   return {
     htmlContent: htmlPart,
